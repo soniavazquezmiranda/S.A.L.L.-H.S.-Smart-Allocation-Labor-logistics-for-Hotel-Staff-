@@ -14,6 +14,11 @@ class Event extends Model
         'end_date',
         'event_status',
     ];
+
+    protected $casts = [
+        'start_date' => 'datetime',
+        'end_date' => 'datetime',
+    ];
     
     public function room()
     {

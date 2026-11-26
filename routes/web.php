@@ -72,4 +72,22 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['role:Trabajador,Admin'])->group(function () {
         Route::get('/pda', [ShiftController::class, 'index'])->name('pda.index');
     });
+
+
+    // Creación de tareas (Cualquier departamento de gestión o Admin)
+    Route::middleware(['role:Recepcion,Gobernanta,Comercial,Admin'])->group(function () {
+        Route::post('/gobernanta/tareas/crear', [TaskController::class, 'store'])->name('tasks.store');
+    });
+
+    // Terminal PDA: Fichajes y ejecución de tareas (Trabajador y Admin)
+    Route::middleware(['role:Trabajador,Admin'])->group(function () {
+        Route::get('/pda', [ShiftController::class, 'index'])->name('pda.index');
+        Route::post('/pda/fichar', [ShiftController::class, 'clockIn'])->name('pda.fichar');
+        Route::post('/pda/salir', [ShiftController::class, 'clockOut'])->name('pda.salir');
+
+        Route::post('/pda/tarea/{id}/empezar', [TaskController::class, 'start'])->name('tasks.start');
+        Route::post('/pda/tarea/{id}/rechazar', [TaskController::class, 'reject'])->name('tasks.reject');
+        Route::post('/pda/tarea/{id}/completar', [TaskController::class, 'complete'])->name('tasks.complete');
+    });
+
 });
