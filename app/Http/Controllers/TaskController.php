@@ -83,6 +83,24 @@ class TaskController extends Controller
         return back()->with('success', 'Tarea iniciada.');
     }
 
+    public function accept($id)
+    {
+        $task = Task::findOrFail($id);
+
+        // Solo se acepta una tarea pendiente, libre o asignada a este operario
+        if ($task->assigned_to && $task->assigned_to !== Auth::id()) {
+            return back()->with('error', 'Esta tarea está asignada a otro operario.');
+        }
+
+        if ($task->status !== 'Pending') {
+            return back()->with('error', 'Solo se pueden aceptar tareas pendientes.');
+        }
+
+        $task->markAsAccepted(Auth::id());
+
+        return back()->with('success', 'Tarea aceptada.');
+    }
+
     public function reject(Request $request, $id)
     {
         $task = Task::findOrFail($id);

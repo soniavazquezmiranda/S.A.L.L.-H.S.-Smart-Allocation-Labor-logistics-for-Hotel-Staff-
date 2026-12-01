@@ -86,6 +86,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/pda/salir', [ShiftController::class, 'clockOut'])->name('pda.salir');
 
         Route::post('/pda/tarea/{id}/empezar', [TaskController::class, 'start'])->name('tasks.start');
+        Route::post('/pda/tarea/{id}/aceptar', [TaskController::class, 'accept'])->name('tasks.accept');
         Route::post('/pda/tarea/{id}/rechazar', [TaskController::class, 'reject'])->name('tasks.reject');
         Route::post('/pda/tarea/{id}/completar', [TaskController::class, 'complete'])->name('tasks.complete');
     });
