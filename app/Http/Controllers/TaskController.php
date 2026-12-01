@@ -69,8 +69,9 @@ class TaskController extends Controller
 
         $task = Task::findOrFail($id);
 
+        // Solo se puede iniciar una tarea libre o asignada a este operario
         if ($task->assigned_to && $task->assigned_to !== Auth::id()) {
-            return back()->with('error', 'Esta tarea ya ha sido tomada por otro operario.');
+            return back()->with('error', 'Esta tarea está asignada a otro operario.');
         }
 
         $task->update([
@@ -85,6 +86,12 @@ class TaskController extends Controller
     public function reject(Request $request, $id)
     {
         $task = Task::findOrFail($id);
+
+        // Solo el operario asignado puede rechazar la tarea
+        if ($task->assigned_to !== Auth::id()) {
+            return back()->with('error', 'Solo puedes rechazar tareas asignadas a ti.');
+        }
+
         $task->markAsRejected($request->input('rejection_reason', 'Rechazada desde terminal PDA'));
 
         return back()->with('success', 'Tarea rechazada.');
@@ -93,6 +100,12 @@ class TaskController extends Controller
     public function complete($id)
     {
         $task = Task::findOrFail($id);
+
+        // Solo el operario asignado puede completar la tarea
+        if ($task->assigned_to !== Auth::id()) {
+            return back()->with('error', 'Solo puedes completar tareas asignadas a ti.');
+        }
+
         $task->markAsCompleted();
 
         // Si la tarea estaba vinculada a una habitación y no quedan otras tareas abiertas en ella, pasa a Available
