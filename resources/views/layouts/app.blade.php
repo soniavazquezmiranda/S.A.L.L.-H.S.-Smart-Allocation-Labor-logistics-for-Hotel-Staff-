@@ -120,8 +120,8 @@
     @endphp
 
     <!-- 1. BARRA SUPERIOR FLOTANTE EN BORGOÑA PROFUNDO CON RELIEVE 3D -->
-    <header class="max-w-7xl w-full mx-auto bg-[#2B0D16] border border-[#6E263A] border-b-4 border-b-[#120408] rounded-tl-[1.75rem] rounded-br-[1.75rem] rounded-tr-none rounded-bl-none shadow-lg sticky top-3 sm:top-4 z-40 text-[#FDF8F4]">
-        <div class="px-4 sm:px-6 min-h-16 py-2.5 flex items-center justify-between gap-3">
+    <header class="max-w-7xl w-full mx-auto bg-[#2B0D16] border border-[#6E263A] border-b-4 border-b-[#120408] rounded-tl-[1.75rem] rounded-br-[1.75rem] rounded-tr-none rounded-bl-none shadow-lg text-[#FDF8F4]">
+        <div class="px-4 sm:px-6 min-h-16 py-2.5 flex items-center justify-between gap-3 min-w-0">
             
             <!-- Bloque de identidad corporativa con emblema asimétrico en bronce -->
             <div class="flex items-center shrink-0">
