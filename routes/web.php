@@ -23,7 +23,7 @@ Route::get('/login', function () {
             'Gobernanta' => '/gobernanta', // [AÑADIDO] Redirección directa de la Gobernanta
             'Recepcion', 'Recepcion_Jefe' => '/recepcion', // [MODIFICADO] Incluye Jefatura de Recepción
             'Comercial' => '/comercial',
-            'Limpieza', 'Mantenimiento', 'Restaurante_Jefe' => '/pda', // [MODIFICADO] Incluye Jefatura de Restaurante
+            'Limpieza', 'Mantenimiento', 'Restaurante_Jefe', 'Restaurante' => '/pda', // [MODIFICADO] Incluye Jefatura de Restaurante
             default => '/',
         });
     }
@@ -44,7 +44,7 @@ Route::post('/login', function (Request $request) {
             'Gobernanta' => '/gobernanta', // [AÑADIDO] Acceso directo al Panel de Gobernanta
             'Recepcion', 'Recepcion_Jefe' => '/recepcion', // [MODIFICADO] Incluye Jefatura de Recepción
             'Comercial' => '/comercial',
-            'Limpieza', 'Mantenimiento', 'Restaurante_Jefe' => '/pda', // [MODIFICADO] Incluye Jefatura de Restaurante
+            'Limpieza', 'Mantenimiento', 'Restaurante_Jefe', 'Restaurante' => '/pda', // [MODIFICADO] Incluye Jefatura de Restaurante
             default => '/',
         });
     }

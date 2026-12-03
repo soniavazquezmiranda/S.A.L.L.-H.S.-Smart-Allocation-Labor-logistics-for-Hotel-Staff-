@@ -22,7 +22,10 @@ class RecepcionController extends Controller
         $availableRooms = Room::where('status', 'Available')->count();
 
         // Listado completo de habitaciones ordenadas por número para gestionar Check-In / Check-Out
-        $rooms = Room::orderBy('room_number')->get();
+        // Cargamos también los eventos de cada habitación para mostrar al huésped titular
+        $rooms = Room::with('events')->orderBy('room_number')->get();
+
+        $totalRooms = Room::count();
 
         // Cuenta las salidas/check-outs agendados para el día de hoy
         $pendingCheckouts = Event::whereDate('end_date', Carbon::today())->count();
@@ -36,6 +39,7 @@ class RecepcionController extends Controller
             'occupiedRooms',
             'dirtyRooms',
             'availableRooms',
+            'totalRooms',
             'rooms',
             'pendingCheckouts',
             'todayEvents'
@@ -78,14 +82,16 @@ class RecepcionController extends Controller
                 'status' => 'Cleaning',
             ]);
 
-            // 2. Si hay un evento/estancia asociada a esta habitación que termina hoy o sigue activa, lo cerramos
+            // 2. Cerramos el evento/estancia activa de esa habitación (la que está en curso hoy)
             $activeEvent = Event::where('room_id', $room->id)
+                ->whereDate('start_date', '<=', Carbon::today())
                 ->whereDate('end_date', '>=', Carbon::today())
                 ->latest()
                 ->first();
 
-            if ($activeEvent && isset($activeEvent->status)) {
-                $activeEvent->update(['status' => 'Completed']);
+            if ($activeEvent) {
+                // La tabla events usa la columna 'event_status' (Booked/Ongoing/Checked-out)
+                $activeEvent->update(['event_status' => 'Checked-out']);
             }
 
             // 3. Crear orden urgente automática para Pisos / Gobernanta / PDA

@@ -40,7 +40,7 @@
     @php
         $userRole = auth()->user()->role ?? 'Comercial';
         // [MODIFICADO] Incluimos también a los Jefes de Departamento y Mantenimiento para que vean el menú lateral
-        $hasMultiPageNav = in_array($userRole, ['Admin', 'Limpieza', 'Gobernanta', 'Recepcion_Jefe', 'Restaurante_Jefe', 'Mantenimiento']);
+        $hasMultiPageNav = in_array($userRole, ['Admin', 'Limpieza', 'Gobernanta', 'Recepcion_Jefe', 'Restaurante_Jefe', 'Restaurante', 'Mantenimiento']);
     @endphp
 
     <!-- 1. BARRA LATERAL (Solo se renderiza para roles multi-página como Admin, Gobernanta o Jefes) -->
@@ -115,7 +115,7 @@
                     @endif
 
                     {{-- 4. VISTA PDA --}}
-                    @if(in_array($userRole, ['Limpieza', 'Gobernanta', 'Recepcion_Jefe', 'Restaurante_Jefe', 'Mantenimiento', 'Admin']))
+                    @if(in_array($userRole, ['Limpieza', 'Gobernanta', 'Recepcion_Jefe', 'Restaurante_Jefe', 'Restaurante', 'Mantenimiento', 'Admin']))
                         <a href="{{ route('pda.index') }}" 
                            class="flex items-center space-x-2.5 xl:space-x-3 px-3 xl:px-4 py-2.5 xl:py-3 rounded-xl hover:bg-slate-900 text-slate-300 hover:text-amber-400 transition-all group">
                             <i class="bi bi-phone-fill text-slate-400 group-hover:text-amber-400 transition-colors text-sm"></i>

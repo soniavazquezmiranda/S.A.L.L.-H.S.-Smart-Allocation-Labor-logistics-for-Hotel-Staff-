@@ -147,7 +147,7 @@ class DatabaseSeeder extends Seeder
                 'name' => $nombre . ' (Camarero)',
                 'email' => 'camarero' . ($i + 1) . '@sall.com',
                 'password' => $pass,
-                'role' => 'Limpieza',
+                'role' => 'Restaurante',
                 'department_id' => $restaurantDept->id
             ]);
         }
@@ -159,7 +159,7 @@ class DatabaseSeeder extends Seeder
                 'name' => $nombre . ' (Cocinero)',
                 'email' => 'cocinero' . ($i + 1) . '@sall.com',
                 'password' => $pass,
-                'role' => 'Limpieza',
+                'role' => 'Restaurante',
                 'department_id' => $restaurantDept->id
             ]);
         }

@@ -101,7 +101,7 @@
                     <tr>
                         <th class="p-3 sm:p-4 font-bold">Habitación</th>
                         <th class="p-3 sm:p-4 font-bold">Huésped Titular</th>
-                        <th class="p-3 sm:p-4 font-bold">Régimen</th>
+                        <th class="p-3 sm:p-4 font-bold">Tipo</th>
                         <th class="p-3 sm:p-4 font-bold">Estado Actual</th>
                         <th class="p-3 sm:p-4 font-bold text-right">Acción de Recepción</th>
                     </tr>
@@ -109,13 +109,13 @@
                 <tbody id="rooms-tbody" class="divide-y divide-slate-100 text-xs">
                     @forelse($rooms ?? [] as $room)
                         <tr class="room-row hover:bg-slate-50 transition-colors" 
-                            data-id="{{ $room->number ?? $room->id }}" 
-                            data-guest="{{ strtolower($room->guest_name ?? '---') }}" 
+                            data-id="{{ $room->room_number }}" 
+                            data-guest="{{ strtolower(optional($room->events->sortByDesc('start_date')->first())->title ?? '---') }}" 
                             data-floor="{{ $room->floor ?? '1' }}" 
                             data-status="{{ strtoupper($room->status) }}">
-                            <td class="p-3 sm:p-4 font-bold text-slate-900 whitespace-nowrap">Hab. {{ $room->number ?? $room->id }} <span class="text-slate-400 font-normal">(P{{ $room->floor ?? '1' }})</span></td>
-                            <td class="p-3 sm:p-4 font-medium text-slate-700 whitespace-nowrap">{{ $room->guest_name ?? '---' }}</td>
-                            <td class="p-3 sm:p-4 text-slate-500 whitespace-nowrap">{{ $room->regime ?? 'Solo Alojamiento' }}</td>
+                            <td class="p-3 sm:p-4 font-bold text-slate-900 whitespace-nowrap">Hab. {{ $room->room_number }} <span class="text-slate-400 font-normal">(P{{ $room->floor ?? '1' }})</span></td>
+                            <td class="p-3 sm:p-4 font-medium text-slate-700 whitespace-nowrap">{{ optional($room->events->sortByDesc('start_date')->first())->title ?? '---' }}</td>
+                            <td class="p-3 sm:p-4 text-slate-500 whitespace-nowrap">{{ $room->type }}</td>
                             <td class="p-3 sm:p-4 whitespace-nowrap">
                                 @if(strtoupper($room->status) === 'OCUPADA' || strtoupper($room->status) === 'OCCUPIED')
                                     <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-[10px]">OCUPADA</span>
