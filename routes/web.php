@@ -13,6 +13,8 @@ use App\Http\Controllers\GobernantaController;
 Route::get('/', function () { return view('welcome'); });
 
 Route::get('/recepcion', [RecepcionController::class, 'index'])->name('recepcion.index');
+Route::post('/recepcion/tareas', [RecepcionController::class, 'storeTask'])->name('recepcion.tasks.store');
+Route::patch('/recepcion/habitaciones/{habitacion}/estado', [RecepcionController::class, 'updateRoomStatus'])->name('recepcion.rooms.status');
 Route::get('/gobernanta', [GobernantaController::class, 'index'])->name('gobernanta.index');
 Route::get('/comercial', [ComercialController::class, 'index'])->name('comercial.index');
 Route::get('/pda', [ShiftController::class, 'index'])->name('pda.index');
