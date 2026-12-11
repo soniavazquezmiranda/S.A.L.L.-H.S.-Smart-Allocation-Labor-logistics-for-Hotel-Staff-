@@ -347,4 +347,3 @@
     renderMap();
 </script>
 @endsection
-@endsection
