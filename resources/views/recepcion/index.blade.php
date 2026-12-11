@@ -238,7 +238,7 @@
                             <select name="status" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs bg-white">
                                 <option value="Available" @selected($habitacion->status === 'Available')>Available</option>
                                 <option value="Occupied" @selected($habitacion->status === 'Occupied')>Occupied</option>
-                                <option value="Dirty" @selected($habitacion->status === 'Dirty')>Dirty</option>
+                                <option value="Cleaning" @selected($habitacion->status === 'Cleaning')>Cleaning</option>
                                 <option value="Maintenance" @selected($habitacion->status === 'Maintenance')>Maintenance</option>
                             </select>
                             <button type="submit" class="bg-slate-800 hover:bg-slate-700 text-white text-xs px-2.5 py-1 rounded font-medium">
