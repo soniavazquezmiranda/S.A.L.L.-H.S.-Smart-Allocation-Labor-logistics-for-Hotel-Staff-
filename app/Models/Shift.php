@@ -15,9 +15,14 @@ class Shift extends Model
         'user_id',
         'clock_in',
         'clock_out',
+        'total_hours',
     ];
 
-    // Relación: El fichaje/turno pertenece a un usuario
+    protected $casts = [
+        'clock_in' => 'datetime',
+        'clock_out' => 'datetime',
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
