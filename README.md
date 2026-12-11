@@ -1,60 +1,77 @@
-# S.A.L.L.-H.S.-Smart-Allocation-Labor-Logistics-for-Hotel-Staff-
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# S.A.L.L.-H.S. — Smart Allocation Labor Logistics for Hotel Staff
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web para la gestión de personal y tareas de un hotel. Permite asignar tareas de limpieza, mantenimiento y servicio a los operarios, controlar sus fichajes de entrada y salida, y coordinar recepción, gobernanta, comercial y eventos desde un mismo sistema.
 
-## About Laravel
+## Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend:** Laravel 12 sobre PHP 8.2 o superior.
+- **Frontend:** Blade, Tailwind CSS 4 y Vite.
+- **Base de datos:** MySQL o MariaDB.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Roles
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Rol | Acceso |
+|---|---|
+| `Admin` | Acceso completo a todos los paneles. |
+| `Recepcion` | Panel de recepción: check-in y check-out de habitaciones. |
+| `Gobernanta` | Panel de supervisión: mapa de habitaciones, KPIs y gestión de tareas. |
+| `Comercial` | Panel de eventos: reserva de salones y espacios. |
+| `Trabajador` | Terminal PDA: fichaje y ejecución de tareas asignadas. |
 
-## Learning Laravel
+## Módulos
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+**Base (completada en `develop`)**
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- `feature/auth-roles`: inicio y cierre de sesión, middleware de roles y redirección según el rol.
+- `feature/ui-layout`: diseño visual común, cabecera por rol y footer global.
+- `feature/core-tasks-shifts`: motor compartido de fichajes y ciclo de tareas (crear, iniciar, rechazar y completar).
 
-## Laravel Sponsors
+**Módulos operativos (en desarrollo)**
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- `feature/modulo-pda`: terminal móvil del `Trabajador`.
+- `feature/modulo-recepcion`: check-in y check-out, con limpieza automática al salir.
+- `feature/modulo-gobernanta`: mapa de habitaciones, KPIs y asignación manual de tareas.
+- `feature/modulo-comercial`: reserva de eventos, con un lote de tareas vinculadas por evento.
 
-### Premium Partners
+## Puesta en marcha
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+1. Clona el repositorio y entra en la carpeta del proyecto.
+2. Instala las dependencias de PHP y JavaScript:
 
-## Contributing
+   ```
+   composer install
+   npm install
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. Crea el archivo `.env` con la configuración de tu base de datos y genera la clave de la aplicación:
 
-## Code of Conduct
+   ```
+   php artisan key:generate
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. Crea las tablas y carga los datos de prueba:
 
-## Security Vulnerabilities
+   ```
+   php artisan migrate --seed
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   El seeder crea una cuenta por rol con la contraseña `12345678`. Por ejemplo: `admin@sall.com` y `trabajador@sall.com`. Cámbiala antes de usar la aplicación con datos reales.
 
-## License
+5. Arranca el servidor y el compilador de estilos, en dos terminales:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```
+   php artisan serve
+   npm run dev
+   ```
+
+6. Abre `http://127.0.0.1:8000/login`.
+
+## Flujo de trabajo
+
+- `develop` es la rama de integración. Los cambios entran en ella solo tras la revisión del equipo.
+- Cada módulo se desarrolla en su propia rama `feature/…`, creada desde `develop`.
+- Las ramas `feature/…` se integran en `develop` mediante merge una vez aprobadas.
+
+## Estado
+
+El proyecto está en desarrollo. No hay tests automatizados todavía.

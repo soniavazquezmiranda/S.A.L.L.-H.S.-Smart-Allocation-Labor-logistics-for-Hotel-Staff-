@@ -13,9 +13,9 @@ return new class extends Migration
             $table->string('title');
             $table->text('description')->nullable();
 
-            // Relaciones de usuarios (Quién crea vs Quién ejecuta)
+            // Relaciones de usuarios (Quién crea vs Operario asignado)
             $table->foreignId('creator_id')->nullable()->constrained('users')->onDelete('set null');
-            $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('set null');
+            $table->foreignId('assigned_to')->nullable()->constrained('users')->onDelete('set null');
 
             // Contexto de ubicación o evento
             $table->foreignId('room_id')->nullable()->constrained('rooms')->onDelete('set null');
@@ -25,7 +25,7 @@ return new class extends Migration
             $table->enum('priority', ['Low', 'Medium', 'High'])->default('Medium');
             $table->boolean('is_urgent')->default(false);
 
-            // Ciclo de vida completo de la tarea
+            // Ciclo de vida de la tarea
             $table->enum('status', [
                 'Pending',
                 'Accepted',
