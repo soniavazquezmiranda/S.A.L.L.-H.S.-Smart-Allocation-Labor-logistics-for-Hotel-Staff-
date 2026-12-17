@@ -57,10 +57,19 @@ Route::post('/logout', function (Request $request) {
 Route::middleware(['auth'])->group(function () {
 
     Route::middleware(['role:Recepcion,Admin'])->group(function () {
-        Route::get('/recepcion', [RecepcionController::class, 'index'])->name('recepcion.index');
-        Route::post('/recepcion/tareas', [RecepcionController::class, 'storeTask'])->name('recepcion.tasks.store');
-        Route::patch('/recepcion/habitaciones/{habitacion}/estado', [RecepcionController::class, 'updateRoomStatus'])->name('recepcion.rooms.status');
-    });
+    Route::get('/recepcion', [RecepcionController::class, 'index'])->name('recepcion.index');
+    Route::post('/recepcion/tareas', [RecepcionController::class, 'storeTask'])->name('recepcion.tasks.store');
+    Route::patch('/recepcion/habitaciones/{habitacion}/estado', [RecepcionController::class, 'updateRoomStatus'])->name('recepcion.rooms.status');
+    // Rutas para modificar y eliminar tareas desde Recepción
+    Route::patch('/recepcion/tareas/{tarea}', [RecepcionController::class, 'updateTask'])->name('recepcion.tasks.update');
+    Route::delete('/recepcion/tareas/{tarea}', [RecepcionController::class, 'destroyTask'])->name('recepcion.tasks.destroy');
+    // Ruta para eliminar o cancelar una tarea desde recepción
+    Route::delete('/recepcion/tareas/{tarea}', [RecepcionController::class, 'destroyTask'])->name('recepcion.tasks.destroy');
+    // Rutas para check-in y check-out de habitaciones
+    Route::patch('/recepcion/habitaciones/{habitacion}/check-in', [RecepcionController::class, 'checkIn'])->name('recepcion.rooms.checkIn');
+    Route::patch('/recepcion/habitaciones/{habitacion}/check-out', [RecepcionController::class, 'checkOut'])->name('recepcion.rooms.checkOut');
+});
+
 
     Route::middleware(['role:Gobernanta,Admin'])->group(function () {
         Route::get('/gobernanta', [GobernantaController::class, 'index'])->name('gobernanta.index');
